@@ -6,4 +6,4 @@ Jogar: https://eduardorisuenho-sys.github.io/gesto/
 
 As fontes dos dados e o que é estimativa estão na tela "Fontes" do jogo.
 
-Música de abertura: "Travessia", tema original. Sons de instrumentos: FluidR3 GM, de Frank Wen (licença MIT).
+Músicas originais: "Travessia" (abertura), "Festa das Águas", "Veredas" e "Estiagem" (finais). Sons de instrumentos: FluidR3 GM, de Frank Wen (licença MIT).
