@@ -747,7 +747,12 @@ function compasso(q,i,t){const m=MUS[q],c=AC_[m.h[i%16]],p=m.p,vz=Math.floor(i/1
  if(m.c)for(const j of[2,6])ferro(t+j*p,.22,1900);
  (m.z?[1,3,2,3,1,2,3,2]:[1,0,2,0,3,0,2,0]).forEach((k,j)=>{if(k)corda(HZ(c[k]),t+j*p,p*(m.z?3.2:6),(j%3?.07:.1)*(m.z?1:1.35))});
  if(i>=(q==='abre'?4:0))for(const[a,n,d]of MEL[i%16])flauta(HZ((m.m?{78:77,83:82,76:76,73:73}[n]||n:n)-(m.m?12:vz&&m.z?0:0)),t+a*p,d*p,.15)}
-function musica(){const q=!somOn?'':['inicio','prep','conq'].includes(capa)||capa==='doar'&&deOnde==='inicio'||capa==='fontes'&&antes==='inicio'?'abre':capa==='fim'&&s&&s.fim?avalia(s).f:'';if(q===mq)return;mq=q;clearInterval(mh);if(!AC)return;if(MU){const g=MU;g.gain.cancelScheduledValues(AC.currentTime);g.gain.setTargetAtTime(0,AC.currentTime,.18);setTimeout(()=>g.disconnect(),1200);MU=null}if(!q)return;
+// abertura: tema gravado "Travessia"; se o arquivo não carregar, toca o tema gerado
+let tvG=null,tvF=0,tvS=null;const tvB=fetch('musica-abertura.mp3').then(x=>{if(!x.ok)throw 0;return x.arrayBuffer()}).catch(()=>{tvF=1});
+function gravada(){if(tvF)return false;if(!tvG){tvG='espera';tvB.then(b=>b?new Promise((o,n)=>AC.decodeAudioData(b,o,n)):Promise.reject()).then(b=>{tvG=b},()=>{tvF=1}).then(()=>{if(mq==='abre'){mq='';musica()}})}
+ if(tvG==='espera')return true;MU=AC.createGain();MU.gain.value=.8;MU.connect(MS);tvS=AC.createBufferSource();tvS.buffer=tvG;tvS.loop=true;tvS.connect(MU);tvS.start(AC.currentTime+.1);return true}
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else if(somOn)AC.resume().catch(()=>{})});
+function musica(){const q=!somOn?'':['inicio','prep','conq'].includes(capa)||capa==='doar'&&deOnde==='inicio'||capa==='fontes'&&antes==='inicio'?'abre':capa==='fim'&&s&&s.fim?avalia(s).f:'';if(q===mq)return;mq=q;clearInterval(mh);if(!AC)return;if(MU){const g=MU;g.gain.cancelScheduledValues(AC.currentTime);g.gain.setTargetAtTime(0,AC.currentTime,.18);setTimeout(()=>g.disconnect(),1200);MU=null}if(tvS){tvS.stop(AC.currentTime+1.2);tvS=null}if(!q)return;if(q==='abre'&&gravada())return;
  MU=AC.createGain();MU.gain.value=MUS[q].v*1.1;MU.connect(MS);mi_=0;mt=AC.currentTime+(q==='abre'?.15:1.7);const f=()=>{if(!AC||AC.state!=='running')return;while(mt<AC.currentTime+.9){compasso(q,mi_++,Math.max(mt,AC.currentTime));mt+=MUS[q].p*8}};f();mh=setInterval(f,250)}
 const tocaMus=()=>{if(mq&&!MU||!mq){mq='';musica()}};
 addEventListener('pointerdown',acorda,true);addEventListener('keydown',acorda,true);
