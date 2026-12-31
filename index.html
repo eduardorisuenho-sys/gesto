@@ -755,7 +755,7 @@ document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidd
 function musica(){const q=!somOn?'':['inicio','prep','conq'].includes(capa)||capa==='doar'&&deOnde==='inicio'||capa==='fontes'&&antes==='inicio'?'abre':capa==='fim'&&s&&s.fim?avalia(s).f:'';if(q===mq)return;mq=q;clearInterval(mh);if(!AC)return;if(MU){const g=MU;g.gain.cancelScheduledValues(AC.currentTime);g.gain.setTargetAtTime(0,AC.currentTime,.18);setTimeout(()=>g.disconnect(),1200);MU=null}if(tvS){tvS.stop(AC.currentTime+1.2);tvS=null}if(!q)return;if(q==='abre'&&gravada())return;
  MU=AC.createGain();MU.gain.value=MUS[q].v*1.1;MU.connect(MS);mi_=0;mt=AC.currentTime+(q==='abre'?.15:1.7);const f=()=>{if(!AC||AC.state!=='running')return;while(mt<AC.currentTime+.9){compasso(q,mi_++,Math.max(mt,AC.currentTime));mt+=MUS[q].p*8}};f();mh=setInterval(f,250)}
 const tocaMus=()=>{if(mq&&!MU||!mq){mq='';musica()}};
-addEventListener('pointerdown',acorda,true);addEventListener('keydown',acorda,true);
+addEventListener('pointerdown',acorda,true);addEventListener('pointerup',acorda,true);addEventListener('click',acorda,true);addEventListener('keydown',acorda,true);
 // compara o estado antes e depois de cada quadro e toca o que aconteceu
 let mem=null;const retrato=()=>({s,o:new Map(s.obras.map(o=>[o.k+o.a,o.a])),ano:s.ano,av:s.av&&s.av.e,n:s.rota.length});
 function escuta(){if(!s)return;const m=mem,a=retrato();mem=a;if(!m||m.s!==s)return;
